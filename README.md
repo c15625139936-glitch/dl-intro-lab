@@ -65,6 +65,8 @@ docs/
   answers/        10 份答案册（先自己填，末尾才有参考答案）
 out/              产物：日志、风格迁移的 PPM、生成的 WAV、生成的"诗"
 run_all.sh        一键跑全部
+ci/ci.yml         GitHub Actions 配置（放在 ci/ 而不是 .github/workflows/，因为 OAuth token
+                  没有 workflow 权限；启用方法见 ci/README.md）
 ```
 
 ## 三件必须说清楚的诚实边界
