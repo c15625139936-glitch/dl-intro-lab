@@ -1,0 +1,30 @@
+# 每次 push 跑全部 10 个 lab。任何一个 gate 红掉，CI 就是红的。
+name: labs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 装依赖（只有 numpy）
+        run: python -m pip install --upgrade pip numpy
+      - name: 记录 numpy 版本
+        run: python -c "import numpy, sys; print('numpy', numpy.__version__, 'python', sys.version)"
+      - name: 跑全部 gate
+        run: bash run_all.sh
+      - name: 上传产物（风格迁移图 / 生成的 WAV / 成诗 / 日志）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-outputs
+          path: out/
+          retention-days: 7
